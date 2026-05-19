@@ -1,16 +1,13 @@
+import './dashboard.css';
 import { useEffect, useRef, useState } from "react";
 import Img1 from "../assets/img1.jpg";
 import tutorialsdev from "../assets/tutorialsdev.png";
 import Input from "../chat/input";
+import { io } from 'socket.io-client';
 
 const Dashboard = () => {
-  const userDefault = {
-    fullName: "Sasa",
-    email: "samuel.santiago95@gmail.com",
-    id: "user-101",
-  };
 
-  const testUsers = [
+  const localUsers = [
     {
       fullName: "Sasa",
       email: "samuel.santiago95@gmail.com",
@@ -18,289 +15,144 @@ const Dashboard = () => {
     },
     {
       fullName: "Charlie",
-      email: "Charlie5@gmail.com",
+      email: "Charlie@gmail.com",
       id: "user-202",
     },
     {
       fullName: "Juan",
-      email: "Juan@gmail.com",
+      email: "Juano@gmail.com",
       id: "user-303",
     },
   ];
 
-  const defaultConversations = [
-    {
-      conversationId: "conv-001",
-      user: userDefault,
-    },
-    {
-      conversationId: "conv-002",
-      user: testUsers[1],
-    },
-    {
-      conversationId: "conv-003",
-      user: testUsers[2],
-    },
-  ];
-
-  const defaultMessagesOld = [
-    {
-      conversationId: "conv-001",
-      recieverId: "user-101",
-      messages: [
-        {
-          category: "greeting",
-          sender: "user-101",
-          message: "Hola equipo, ¿cómo van?",
-        },
-        {
-          category: "greeting",
-          sender: "user-202",
-          message: "Todo bien, ya revisé el avance del proyecto.",
-        },
-        {
-          category: "greeting",
-          sender: "user-303",
-          message: "Yo también, faltan algunos ajustes en el backend.",
-        },
-        {
-          category: "greeting",
-          sender: "user-101",
-          message: "Perfecto, revisemos eso hoy.",
-        },
-      ],
-    },
-    {
-      conversationId: "conv-002",
-      recieverId: "user-202",
-      messages: [
-        {
-          category: "support",
-          sender: "user-202",
-          message: "¿Alguien sabe por qué falla la autenticación?",
-        },
-        {
-          category: "greeting",
-          sender: "user-101",
-          message: "Puede ser un problema con el token expirado.",
-        },
-        {
-          sender: "user-303",
-          message: "Confirmo, el servicio de sesiones estaba caído.",
-        },
-        {
-          sender: "user-202",
-          message: "Listo, ya volvió a funcionar.",
-        },
-      ],
-    },
-    {
-      conversationId: "conv-003",
-      recieverId: "user-303",
-      messages: [
-        {
-          category: "planning",
-          sender: "user-303",
-          message: "¿Cuándo hacemos el despliegue a producción?",
-        },
-        {
-          sender: "user-101",
-          message: "Podría ser mañana en la noche.",
-        },
-        {
-          sender: "user-202",
-          message: "Me parece bien, así validamos antes en staging.",
-        },
-        {
-          sender: "user-303",
-          message: "Perfecto, entonces preparo el checklist.",
-        },
-      ],
-    },
-  ];
-
-  const defaultMessages = [
-  {
-    "conversationId": "conv-001",
-    "recieverId": "user-101",
-    "category": "greeting",
-    "messages": [
-      {
-        "sender": "user-101",
-        "message": "Hola equipo, ¿cómo van?"
-      },
-      {
-        "sender": "user-202",
-        "message": "Todo bien, ya revisé el avance del proyecto."
-      },
-      {
-        "sender": "user-303",
-        "message": "Yo también, faltan algunos ajustes en el backend."
-      },
-      {
-        "sender": "user-101",
-        "message": "Perfecto, revisemos eso hoy."
-      },
-      {
-        "sender": "user-202",
-        "message": "¿Ya vieron los cambios en el repositorio?"
-      },
-      {
-        "sender": "user-303",
-        "message": "Sí, hice pull esta mañana."
-      },
-      {
-        "sender": "user-101",
-        "message": "Excelente, entonces avancemos con las pruebas."
-      },
-      {
-        "sender": "user-202",
-        "message": "Voy a validar el flujo de login."
-      },
-      {
-        "sender": "user-303",
-        "message": "Yo revisaré las notificaciones."
-      },
-      {
-        "sender": "user-101",
-        "message": "Perfecto, nos reunimos más tarde para revisar resultados."
-      }
-    ]
-  },
-  {
-    "conversationId": "conv-002",
-    "recieverId": "user-202",
-    "category": "support",
-    "messages": [
-      {
-        "sender": "user-202",
-        "message": "¿Alguien sabe por qué falla la autenticación?"
-      },
-      {
-        "sender": "user-101",
-        "message": "Puede ser un problema con el token expirado."
-      },
-      {
-        "sender": "user-303",
-        "message": "Confirmo, el servicio de sesiones estaba caído."
-      },
-      {
-        "sender": "user-202",
-        "message": "Listo, ya volvió a funcionar."
-      },
-      {
-        "sender": "user-101",
-        "message": "¿Reiniciaron el contenedor?"
-      },
-      {
-        "sender": "user-303",
-        "message": "Sí, también limpié la caché."
-      },
-      {
-        "sender": "user-202",
-        "message": "Ahora el login responde más rápido."
-      },
-      {
-        "sender": "user-101",
-        "message": "Voy a monitorear los logs un rato."
-      },
-      {
-        "sender": "user-303",
-        "message": "Avísenme si vuelve a aparecer el error."
-      },
-      {
-        "sender": "user-202",
-        "message": "Gracias equipo, quedó solucionado."
-      }
-    ]
-  },
-  {
-    "conversationId": "conv-003",
-    "recieverId": "user-303",
-    "category": "planning",
-    "messages": [
-      {
-        "sender": "user-303",
-        "message": "¿Cuándo hacemos el despliegue a producción?"
-      },
-      {
-        "sender": "user-101",
-        "message": "Podría ser mañana en la noche."
-      },
-      {
-        "sender": "user-202",
-        "message": "Me parece bien, así validamos antes en staging."
-      },
-      {
-        "sender": "user-303",
-        "message": "Perfecto, entonces preparo el checklist."
-      },
-      {
-        "sender": "user-101",
-        "message": "No olvides incluir la validación de backups."
-      },
-      {
-        "sender": "user-202",
-        "message": "También deberíamos revisar las variables de entorno."
-      },
-      {
-        "sender": "user-303",
-        "message": "Anotado, lo agrego al documento."
-      },
-      {
-        "sender": "user-101",
-        "message": "¿Quién estará monitoreando después del deploy?"
-      },
-      {
-        "sender": "user-202",
-        "message": "Yo puedo revisar métricas y errores."
-      },
-      {
-        "sender": "user-303",
-        "message": "Excelente, entonces seguimos con ese plan."
-      }
-    ]
-  }
-];
-  
-
-  const [user, setUser] = useState(userDefault);
-  const [conversations, setConversations] = useState(defaultConversations);
-  const [messages, setMessages] = useState({});
+  const [user, setUser] = useState(localUsers[0]);
+  const [conversations, setConversations] = useState([]);
+  const [activeConversation, setActiveConversation] = useState({});
   const [message, setMessage] = useState("");
-  const [users, setUsers] = useState([]);
+  const [users, setUsers] = useState(localUsers);
+  const [socket, setSocket] = useState(null)
   const messageRef = useRef(null);
+  const [someoneIsTypping, setSomeoneIsTypping] = useState({});
+
+  useEffect(() => {
+    setSocket(io('http://localhost:2030'));
+  }, []);
+
+  useEffect(() => {
+    socket?.on('broadcast_message', data => {
+      setActiveConversation(prev => ({
+				...prev,
+				messages: [...prev.messages, { sender: data.sender, senderName: data.senderName, message: data.message }]
+			}));
+    });
+
+    socket?.on('broadcast_someone_is_typing', data => {
+      setSomeoneIsTypping({
+        conversationId: data?.conversationId,
+        userIsTypping: data?.userIsTypping,
+        userId: data?.userId
+      });
+    });
+  }, [socket]);
+
+  useEffect(() => {
+    setActiveConversation([]);
+    const conversationsUrl = 'http://localhost:2030/getMockConversations';
+    const params = new URLSearchParams({ requester: user.id }).toString();
+    fetch(`${conversationsUrl}?${params}`)
+      .then(response => response.json())
+      .then(dataConversations => setConversations(dataConversations?.data || []))
+      .catch(error => console.error({ error }));
+  }, [user]);
 
   useEffect(() => {
     messageRef?.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages?.messages]);
+  }, [activeConversation?.messages]);
 
-  let fetchMessages = (conversationId, reciever) => {
-    console.log("hace fetch");
-    let filterMessages = defaultMessages.find(
-      (messageList) =>
-        messageList?.conversationId == conversationId &&
-        messageList?.recieverId == reciever?.id,
-    );
-    console.log({ filterMessages, conversationId, reciever });
-    setMessages({
-      messages: filterMessages?.messages,
-      reciever,
-      conversationId,
+
+  let fetchMessages = async (conversationId, members) => {
+    const conversationsUrl = 'http://localhost:2030/getMockMessages';
+    const params = new URLSearchParams({ conversationId: conversationId }).toString();
+    fetch(`${conversationsUrl}?${params}`)
+      .then(response => response.json())
+      .then(dataMessages => {
+        let formattedMessages = dataMessages?.data?.messages
+          ?.map(message => {
+            return {
+              message: message?.message,
+              sender: message?.sender,
+              senderName:  members?.find(member => member?.userId == message?.sender)?.fullName
+            }
+          });
+
+        setActiveConversation({
+          messages: formattedMessages,
+          user,
+          conversationId,
+          members
+        });
+      })
+      .catch(error => console.error({ error }));
+
+  };
+
+  let updateConversation = (conversationId, message, sender) => {
+    let messageElement = {
+      sender,
+      message
+    };
+    let conversationChange = activeConversation;
+    conversationChange.messages.push(messageElement);
+    setActiveConversation(conversationChange);
+  }
+
+  let sendMessage = () => {
+
+    const reciever = user;
+    const updateMessagesByConversationUrl = 'http://localhost:2030/updateMessagesByConversation';
+    const bodyRQ = {
+      conversationId: activeConversation?.conversationId,
+      sender: user?.id,
+      senderName: user?.fullName,
+      message,
+    };
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(bodyRQ)
+    };
+
+    fetch(updateMessagesByConversationUrl, requestOptions)
+      .then(response => response.json())
+      .then(dataMessages => {
+        socket.emit('send_message', bodyRQ);
+        setMessage('');
+      })
+      .catch(error => console.error({ error }));
+  };
+
+  let typpingTriggerEvent = (userIsTypping) =>{
+    socket.emit('someone_is_typing', {
+      conversationId: activeConversation.conversationId,
+      userId: user.id,
+      userIsTypping
     });
-  };
+  }
 
-  console.log({ conversations });
 
-  let sendMessage = () => {};
+  let detectEnterPress = (event) => {
+    sendMessage();
+  }
 
-  let dataInfo = () => {
-    console.log({ user, messages });
-  };
+  let detectFocusInput = (event) => {
+    typpingTriggerEvent(event);
+  }
 
-  let dataFtch = () => {
-    fetchMessages(defaultConversations[0].conversationId, user);
-  };
+  let selectLocalUser = (event) => {
+    setUser(users[event.target.value]);
+  }
 
   return (
     <div className="w-screen flex">
@@ -319,17 +171,27 @@ const Dashboard = () => {
             <p className="text-lg font-light">My Account</p>
           </div>
         </div>
+        <div>
+
+          <form className="max-w-sm mx-auto">
+            <label for="countries" class="block mb-2.5 text-sm font-medium text-heading">Select an option</label>
+            <select onChange={selectLocalUser} id="countries" class="block w-full px-3 py-2.5 bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-brand focus:border-brand shadow-xs placeholder:text-body">
+              {localUsers.map(({ fullName, id }, index) => <option value={index} >{fullName}</option>)}
+            </select>
+          </form>
+
+        </div>
         <hr />
         <div className="mx-14 mt-10">
           <div className="text-primary text-lg">Messages</div>
           <div>
             {conversations.length > 0 ? (
-              conversations.map(({ conversationId, user }) => {
+              conversations.map(({ conversationId, conversationName, eventInfo, members }) => {
                 return (
                   <div className="flex items-center py-8 border-b border-b-gray-300">
                     <div
                       className="cursor-pointer flex items-center"
-                      onClick={() => fetchMessages(conversationId, user)}
+                      onClick={() => fetchMessages(conversationId, members)}
                     >
                       <div>
                         <img
@@ -339,10 +201,10 @@ const Dashboard = () => {
                       </div>
                       <div className="ml-6">
                         <h3 className="text-lg font-semibold">
-                          {user?.fullName}
+                          {conversationName}
                         </h3>
                         <p className="text-sm font-light text-gray-600">
-                          {user?.email}
+                          {eventInfo?.placeName}
                         </p>
                       </div>
                     </div>
@@ -358,53 +220,37 @@ const Dashboard = () => {
         </div>
       </div>
       <div className="w-[75%] h-screen bg-white flex flex-col items-center">
-        {messages?.receiver?.fullName && (
-          <div className="w-[75%] bg-secondary h-[80px] my-14 rounded-full flex items-center px-14 py-2">
-            <div className="cursor-pointer">
-              <img src={Img1} width={60} height={60} className="rounded-full" />
-            </div>
-            <div className="ml-6 mr-auto">
-              <h3 className="text-lg">{messages?.receiver?.fullName}</h3>
-              <p className="text-sm font-light text-gray-600">
-                {messages?.receiver?.email}
-              </p>
-            </div>
-            <div className="cursor-pointer">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="icon icon-tabler icon-tabler-phone-outgoing"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="black"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
-                <line x1="15" y1="9" x2="20" y2="4" />
-                <polyline points="16 4 20 4 20 8" />
-              </svg>
-            </div>
-          </div>
-        )}
         <div className="h-screen w-full overflow-scroll shadow-sm">
           <div className="p-14">
-            {messages?.messages?.length > 0 ? (
-              messages.messages.map(({ message, user: { id } = {} }) => {
-                return (
-                  <>
-                    <div
-                      className={`max-w-[40%] rounded-b-xl p-4 mb-6 ${id === user?.id ? "bg-primary text-white rounded-tl-xl ml-auto" : "bg-secondary rounded-tr-xl"} `}
-                    >
-                      {message}
-                    </div>
-                    <div ref={messageRef}></div>
-                  </>
-                );
-              })
+            {activeConversation?.messages?.length > 0 ? (
+              <>
+                {
+                  activeConversation.messages.map(({ message, sender, senderName }) => {
+                    return (
+                      <>
+                        <div className=' w-full flex text-left'>
+                          <div
+                            className={`max-w-full lg:max-w-[40%] rounded-b-xl p-4 mb-6 ${sender === user?.id ? "bg-primary text-white rounded-tl-xl ml-auto" : "bg-secondary rounded-tr-xl"} `}
+                          >
+                            {user?.fullName != senderName ? (<p className='font-bold italic'>{senderName}</p>) : (<></>)}
+                            <p>{message}</p>
+                          </div>
+                        </div>
+                        <div ref={messageRef}></div>
+                      </>
+                    );
+                  })
+                }
+                <>
+                  {someoneIsTypping?.conversationId == activeConversation?.conversationId && someoneIsTypping?.userIsTypping && user?.id != someoneIsTypping.userId ? 
+                  (
+                  <div className=' w-full flex text-left'>
+                    <div class='h-2 w-2 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]'></div>
+                    <div class='h-2 w-2 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]'></div>
+                    <div class='h-2 w-2 bg-primary rounded-full animate-bounce'></div>
+                  </div>): (<></>)}
+                </>
+              </>
             ) : (
               <div className="text-center text-lg font-semibold mt-24">
                 No Messages or No Conversation Selected
@@ -412,13 +258,15 @@ const Dashboard = () => {
             )}
           </div>
         </div>
-        {messages?.receiver?.fullName && (
+        {activeConversation?.conversationId?.length > 0 && (
           <div className="p-14 w-full flex items-center">
             <Input
               placeholder="Type a message..."
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-[75%]"
+              onPressEnter={(e) => detectEnterPress(e)}
+              focussed={(e) => {detectFocusInput(e)}}
+              className="w-full"
               inputClassName="p-4 border-0 shadow-md rounded-full bg-light focus:ring-0 focus:border-0 outline-none"
             />
             <div
@@ -440,27 +288,6 @@ const Dashboard = () => {
                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                 <line x1="10" y1="14" x2="21" y2="3" />
                 <path d="M21 3l-6.5 18a0.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a0.55 .55 0 0 1 0 -1l18 -6.5" />
-              </svg>
-            </div>
-            <div
-              className={`ml-4 p-2 cursor-pointer bg-light rounded-full ${!message && "pointer-events-none"}`}
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                class="icon icon-tabler icon-tabler-circle-plus"
-                width="30"
-                height="30"
-                viewBox="0 0 24 24"
-                stroke-width="1.5"
-                stroke="#2c3e50"
-                fill="none"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                <circle cx="12" cy="12" r="9" />
-                <line x1="9" y1="12" x2="15" y2="12" />
-                <line x1="12" y1="9" x2="12" y2="15" />
               </svg>
             </div>
           </div>

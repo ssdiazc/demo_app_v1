@@ -1,0 +1,92 @@
+[
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationId": "conv-001",
+        "conversationName": "Evento uno",
+        "negotiationId": "neg-001",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "La galería café libro",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationId": "conv-002",
+        "conversationName": "Toque dos",
+        "negotiationId": "neg-002",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Media torta",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida tres",
+        "conversationId": "conv-003",
+        "negotiationId": "neg-003",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    }
+]

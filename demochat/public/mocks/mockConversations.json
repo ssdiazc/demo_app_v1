@@ -1,0 +1,26 @@
+[
+    {
+        "conversationId": "conv-001",
+        "user": {
+            "fullName": "Sasa",
+            "email": "samuel.santiago95@gmail.com",
+            "id": "user-101"
+        }
+    },
+    {
+        "conversationId": "conv-002",
+        "user": {
+            "fullName": "Charlie",
+            "email": "Charlie@gmail.com",
+            "id": "user-202"
+        }
+    },
+    {
+        "conversationId": "conv-003",
+        "user": {
+            "fullName": "Juano",
+            "email": "Juan@gmail.com",
+            "id": "user-303"
+        }
+    }
+]
