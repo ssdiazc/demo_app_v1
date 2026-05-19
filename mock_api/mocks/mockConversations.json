@@ -88,5 +88,155 @@
                 "rol": "Staff"
             }
         ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida cuatro",
+        "conversationId": "conv-004",
+        "negotiationId": "neg-004",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida cinco",
+        "conversationId": "conv-005",
+        "negotiationId": "neg-005",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida seis",
+        "conversationId": "conv-006",
+        "negotiationId": "neg-006",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida siete",
+        "conversationId": "conv-007",
+        "negotiationId": "neg-007",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
+    },
+    {
+        "createDate": "",
+        "lastUpdateDate": "",
+        "conversationName": "Salida ocho",
+        "conversationId": "conv-008",
+        "negotiationId": "neg-008",
+        "eventInfo" :{
+            "eventId": "",
+            "placeId": "",
+            "placeName": "Quiebracanto",
+            "eventDate": ""
+        },
+        "members": [
+            {
+                "fullName": "Sasa",
+                "userId": "user-101",
+                "rol": "PlaceOwner"
+            },
+            {
+                "fullName": "Charlie",
+                "userId": "user-202",
+                "rol": "BandOwner"
+            },
+            {
+                "fullName": "Juan",
+                "userId": "user-303",
+                "rol": "Staff"
+            }
+        ]
     }
 ]

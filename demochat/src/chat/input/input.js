@@ -14,7 +14,9 @@ const Input = ({
   focussed = () => {}
 }) => {
   let validatePressEnter = (e) => {
-    if (e.key === 'Enter') {
+    if (e.key === 'Enter' && value?.length > 0) {
+      const inputElement = document.getElementById(name);
+      inputElement?.blur();
       onPressEnter(true);
     }
   }
