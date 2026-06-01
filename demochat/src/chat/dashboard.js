@@ -177,7 +177,7 @@ const Dashboard = () => {
 
   return (
     <div className="w-screen flex">
-      <div className={`lg:block ${!!activeConversation?.conversationId ? 'hidden' : 'w-full'} lg:w-[30%] h-screen bg-secondary overflow-scroll overflow-x-hidden`}>
+      <div className={`lg:block ${!!activeConversation?.conversationId ? 'hidden ' : 'w-full'} lg:w-[30%] h-screen bg-secondary overflow-scroll overflow-x-hidden `}>
         
         <ProfileSection
           userName = {user?.fullName}
@@ -200,7 +200,9 @@ const Dashboard = () => {
         </ConversationList>
 
       </div>
-      <div className={`lg:flex lg:w-[75%] h-screen bg-white flex-col items-center ${!!activeConversation?.conversationId ? 'w-full' : 'hidden'}`}>
+      <div className={`lg:flex lg:w-[75%] h-screen bg-white flex-col items-center ${!!
+        activeConversation?.conversationId ? 
+        'w-full opacity 0.5s ease, visibility 0.5s ease' : 'hidden'}`}>
 
           <ConversationInformationBanner
             activeConversation={activeConversation}
